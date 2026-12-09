@@ -1,0 +1,6 @@
+aws_region = "eu-north-1"
+resource_tags = {
+  "Project"     = "my-project"
+  "Environment" = "dev"
+  "ManagedBy"   = "terraform"
+}
