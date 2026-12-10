@@ -1,0 +1,35 @@
+name: Validate terraform
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup terraform
+        uses: hashicorp/setup-terraform@b75000b53e9ce4de2b4712237bbdb711bdc92aba
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Initialize terraform
+        run: terraform init -backend=false -no-color -lockfile=readonly -input=false
+
+      - name: Check terraform formating
+        run: terraform fmt -recursive -check
+
+      - name: Validate terraform
+        run: terraform validate -no-color
