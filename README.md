@@ -28,4 +28,13 @@ terraform plan
 terraform apply
 ```
 
+The RDS module creates a private database instance. Configure it with
+`rds_instance_class`, `rds_engine`, and `rds_engine_version`. The master
+password is managed by RDS in Secrets Manager. The database security group initially
+allows no inbound traffic. Add an ingress rule from the application security group
+when the application is deployed.
+
+Deletion creates a final snapshot named `main-db-final`. If a snapshot with
+that name already exists, change the identifier before deleting the instance.
+
 ---
