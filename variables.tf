@@ -29,3 +29,21 @@ variable "private_subnets_cidr_block" {
   type        = list(string)
   description = "CIDR blocks for private subnets, one per available AZ extra entries are unused"
 }
+
+variable "rds_instance_class" {
+  type        = string
+  description = "RDS DB instance class"
+  default     = "db.t3.micro"
+}
+
+variable "rds_engine" {
+  type        = string
+  description = "RDS database engine"
+  default     = "mysql"
+}
+
+variable "rds_engine_version" {
+  type        = string
+  description = "RDS database engine version"
+  default     = "8.4.11"
+}

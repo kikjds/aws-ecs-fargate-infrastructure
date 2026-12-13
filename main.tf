@@ -4,3 +4,12 @@ module "vpc" {
   public_subnets_cidr_block  = var.public_subnets_cidr_block
   private_subnets_cidr_block = var.private_subnets_cidr_block
 }
+
+module "rds" {
+  source         = "./modules/rds"
+  subnet_ids     = module.vpc.private_subnet_ids
+  vpc_id         = module.vpc.vpc_id
+  instance_class = var.rds_instance_class
+  engine         = var.rds_engine
+  engine_version = var.rds_engine_version
+}
