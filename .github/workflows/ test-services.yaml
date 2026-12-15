@@ -1,0 +1,80 @@
+name: Test services
+
+on:
+    push:
+        branches:
+            - master
+    pull_request:
+        branches:
+            - master
+permissions:
+    contents: read
+    pull-requests: read
+
+jobs:
+    detect-changes:
+        runs-on: ubuntu-latest
+        outputs:
+            services: ${{ steps.changes.outputs.changes }}
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                ref: ${{ github.sha }}
+            - uses: dorny/paths-filter@v4
+              id: changes
+              with:
+                filters: |
+                    products:
+                        - 'services/products/**'
+    test:
+        needs: detect-changes
+        runs-on: ubuntu-latest
+        if: needs.detect-changes.outputs.services != '[]'
+        name: Test ${{ matrix.service }}
+        env:
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/${{ matrix.service }}
+            TEST_DATABASE_URL: mysql://root:root@127.0.0.1:3306/${{ matrix.service }}
+        strategy:
+            matrix:
+                service: ${{ fromJson(needs.detect-changes.outputs.services) }}
+        services:
+            mariadb:
+                image: mariadb
+                env:
+                    MARIADB_ROOT_PASSWORD: root
+                    MARIADB_DATABASE: ${{ matrix.service }}
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="healthcheck.sh --connect --innodb_initialized"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=10
+                    --health-start-period=30s
+
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                ref: ${{ github.sha }}
+            - name: configure nodejs enviroment
+              uses: actions/setup-node@v7
+              with:
+                node-version: 26
+                cache: 'npm'
+                cache-dependency-path: services/${{ matrix.service }}/package-lock.json
+
+            - name: Install dependencies
+              working-directory: services/${{ matrix.service }}
+              run: npm ci
+
+            - name: Setup databse
+              working-directory: services/${{ matrix.service }}
+              run: npx drizzle-kit migrate
+
+            - name: Run tests
+              working-directory: services/${{ matrix.service }}
+              run: npm run test
+
+            - name: Run build
+              working-directory: services/${{ matrix.service }}
+              run: npm run build
