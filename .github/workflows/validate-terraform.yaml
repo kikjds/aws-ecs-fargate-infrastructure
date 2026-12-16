@@ -4,7 +4,17 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - services/**
+      - .gitignore
+      - README.md
+      - docs/**
   pull_request:
+    paths-ignore:
+      - services/**
+      - .gitignore
+      - README.md
+      - docs/**
     branches:
       - master
 
