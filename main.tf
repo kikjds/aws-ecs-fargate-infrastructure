@@ -13,3 +13,11 @@ module "rds" {
   engine         = var.rds_engine
   engine_version = var.rds_engine_version
 }
+
+module "ssm" {
+  source           = "./modules/ssm"
+  parameter_prefix = var.resource_tags["Environment"]
+  rds_password_arn = module.rds.rds_password_arn
+  rds_dns          = module.rds.rds_dns
+  rds_port         = module.rds.rds_port
+}
