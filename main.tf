@@ -21,3 +21,9 @@ module "ssm" {
   rds_dns          = module.rds.rds_dns
   rds_port         = module.rds.rds_port
 }
+
+module "cache" {
+  source             = "./modules/cache"
+  vpc_id             = module.vpc.vpc_id
+  private_subnets_id = module.vpc.private_subnet_ids
+}
