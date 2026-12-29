@@ -13,3 +13,11 @@ variable "rds_dns" {
 variable "rds_port" {
   type = number
 }
+
+variable "cache_dns" {
+  type = string
+}
+
+variable "cache_port" {
+  type = number
+}

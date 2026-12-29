@@ -22,10 +22,10 @@ resource "aws_elasticache_serverless_cache" "cache" {
     }
 
   }
-  daily_snapshot_time      = "03:00"
+  daily_snapshot_time      = var.cache_snapshot_time
   description              = "Products data cache"
-  major_engine_version     = "9.2"
-  snapshot_retention_limit = 1
+  major_engine_version     = var.cache_valkey_engine_version
+  snapshot_retention_limit = var.cache_snapshot_retention_limit
   security_group_ids       = [aws_security_group.cache_sg.id]
   subnet_ids               = var.private_subnets_id
 }

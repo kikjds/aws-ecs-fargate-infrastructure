@@ -47,3 +47,21 @@ variable "rds_engine_version" {
   description = "RDS database engine version"
   default     = "8.4.11"
 }
+
+variable "cache_snapshot_time" {
+  type        = string
+  description = "Time of the day that snapshot is created"
+  default     = "03:00"
+}
+
+variable "cache_valkey_engine_version" {
+  type        = string
+  description = "Cache valkey engine version"
+  default     = "9.2"
+}
+
+variable "cache_snapshot_retention_limit" {
+  type        = number
+  description = "Retention of cache in days"
+  default     = 1
+}
