@@ -31,4 +31,5 @@ module "cache" {
   cache_snapshot_time            = var.cache_snapshot_time
   cache_valkey_engine_version    = var.cache_valkey_engine_version
   cache_snapshot_retention_limit = var.cache_snapshot_retention_limit
+  parameter_prefix               = var.resource_tags["Environment"]
 }

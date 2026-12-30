@@ -17,3 +17,7 @@ variable "cache_valkey_engine_version" {
 variable "cache_snapshot_retention_limit" {
   type = number
 }
+
+variable "parameter_prefix" {
+  type = string
+}
