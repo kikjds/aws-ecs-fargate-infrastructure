@@ -9,12 +9,14 @@ on:
       - .gitignore
       - README.md
       - docs/**
+      - docker-compose.yaml
   pull_request:
     paths-ignore:
       - services/**
       - .gitignore
       - README.md
       - docs/**
+      - docker-compose.yaml
     branches:
       - master
 
